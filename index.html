@@ -112,11 +112,11 @@ You can change the width and height of this box, too!" rows="10" cols = "100"></
                 text = toTitleCase(formData.get('text'));
                 // /g makes the regex do the whole string instead of just the first instance
                 text = text.replace(/\n/g, " "); // turn newlines to spaces
-                text = text.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()\[\]\"—‘’“”<>?]/g,""); // remove all punctuation
+                text = text.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()\[\]\"—–‘’“”<>?]/g,""); // remove all punctuation, including en dash (–) and em dash (—)
 
 
                 var textSplit = text.split(" "); // make an array of words
-
+                textSplit = textSplit.map(word => word.replace(/^['’]+|['’]+$/g, ""));
                 // if we're excluding words that only have numbers in them, we can do that now
                 if (formData.get('remove-numbers')) {
 
