@@ -44,8 +44,10 @@
                 <li>Text entered will not be sent online.<br>
                 All processing is done locally, on your own machine.</li>
                 <li>This page can be downloaded and used without an Internet connection.</li>
+                <li>Generative AI or LLMs are <b>not</b> used.</li>
             </ul>
             <br>
+            <ul>
             Limitations: <br>
                 <li>This page was designed and tested for desktop computers.<br>
                 It may not load properly on mobile devices.</li>
@@ -57,9 +59,11 @@
 
             <form id="theForm" action="#" onsubmit="event.preventDefault(); analyzeText();">
 
-            <label for="text">Submit the text to be analyzed here:<br></label>
+            <label for="text">Paste the text to be analyzed, or</label>
 
-            <textarea name="text" placeholder="Here is where you can paste your text.
+            <button onclick="pasteBeeMovieScript()">Paste Sample Text</button>
+
+            <textarea name="text" id="text" placeholder="Here is where you can paste your text.
 You can change the width and height of this box, too!" rows="10" cols = "100"></textarea><br>
 
             <label for="sort">How should the list be sorted?</label>
@@ -71,11 +75,12 @@ You can change the width and height of this box, too!" rows="10" cols = "100"></
                 <option value="occurrences-ascending">Number of occurrences, low to high</option>
                 <option value="occurrences-descending">Number of occurrences, high to low</option>
             </select> <br>
-            <input type="checkbox" name="remove-numbers" value="true">
+            <input type="checkbox" name="remove-numbers" id="remove-numbers" checked>
             <label for="remove-numbers" >Exclude words that only have numbers in them</label><br>
 
-            <input type="submit" value="Analyze!">
-
+            <button onclick="analyzeText()">Analyze Text</button>
+            
+            </form>
             <p id="loading"></p>
 
             <table>
@@ -84,6 +89,13 @@ You can change the width and height of this box, too!" rows="10" cols = "100"></
             </table>
         </p>
         <script>
+
+            async function pasteBeeMovieScript() {
+                const response = await fetch('sample.txt');
+                const text = await response.text();
+                textarea = document.getElementById('text');
+                textarea.value = text;
+            }
 
             function analyzeText() {
 
